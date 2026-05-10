@@ -1,0 +1,68 @@
+/* =========================================
+   Estilos personalizados – Municipalidad de Cholchol
+   ========================================= */
+
+/* Paleta de colores institucional */
+:root {
+    --color-primario: #0056a7;   /* Azul corporativo */
+    --color-secundario: #008000; /* Verde */
+    --color-acento: #ff6600;     /* Naranja */
+    --color-texto: #333;
+}
+
+/* Tipografía base */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+/* Encabezado principal con gradiente */
+.hero {
+    background: linear-gradient(135deg, var(--color-primario), #003d6b);
+    padding: 6rem 0;
+}
+
+/* Títulos coherentes */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    margin-bottom: 0.5em;
+}
+
+/* Barra de navegación */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Tarjetas de noticias */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Botones con transición suave */
+.btn {
+    transition: background-color 0.3s, transform 0.2s;
+}
+.btn:hover {
+    transform: scale(1.02);
+}
+
+/* Espaciado entre secciones */
+section {
+    margin-bottom: 3rem;
+}
+
+/* Accesibilidad: foco visible */
+a:focus, .btn:focus, input:focus, textarea:focus, select:focus {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 2px;
+}
+
+/* Clases adicionales para validación si se necesitan (Bootstrap ya incluye is-valid/is-invalid) */
+.invalid-feedback {
+    font-size: 0.875em;
+}
