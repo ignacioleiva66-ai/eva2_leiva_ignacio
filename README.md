@@ -3,7 +3,6 @@
 Proyecto de modernización del sitio web institucional de la Municipalidad de Cholchol, desarrollado como parte de la evaluación sumativa de la Unidad 2 de Desarrollo FrontEnd.  
 El objetivo principal fue transformar una página estática y desactualizada en una **experiencia digital moderna, responsiva, accesible e interactiva**, aplicando buenas prácticas de HTML5, CSS3, JavaScript (ES6) y Bootstrap 5.
 
-Puedes ver el sitio en vivo aquí: [https://tu-usuario.github.io/municipalidad-cholchol/](https://tu-usuario.github.io/municipalidad-cholchol/) *(actualiza el enlace cuando lo actives)*
 
 ---
 
