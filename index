@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Municipalidad de Cholchol - Inicio</title>
+    <!-- Bootstrap 5 CSS desde CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top" aria-label="Navegación principal">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <!-- Logo: usa una imagen pequeña o solo texto -->
+                <img src="img/logo.png" alt="Logo Municipalidad de Cholchol" width="50" height="50" class="d-inline-block align-text-top">
+                Municipalidad de Cholchol
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Municipio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Trámites</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Noticias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Encabezado principal (sin carrusel de imágenes, más limpio) -->
+    <header class="hero bg-primary text-white text-center py-5" role="banner">
+        <div class="container">
+            <h1 class="display-4">Municipalidad de Cholchol</h1>
+            <p class="lead">Comprometidos con el desarrollo de nuestra comuna</p>
+            <a href="#contacto" class="btn btn-light btn-lg mt-3">Contáctanos</a>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <!-- Sección de bienvenida -->
+        <section class="mb-5">
+            <h2>Bienvenidos</h2>
+            <p class="lead">Trabajamos día a día para ofrecer servicios transparentes y cercanos a la comunidad de Cholchol.</p>
+            <button id="btnMasInfo" class="btn btn-primary">Más información</button>
+            <div id="infoExtra" class="mt-3" style="display: none;">
+                <p>Cholchol es una comuna con una rica herencia cultural mapuche y un entorno natural privilegiado. Estamos ubicados en la Región de La Araucanía.</p>
+                <p><strong>Teléfono:</strong> <a href="tel:+56912345678">+56 9 1234 5678</a></p>
+                <p><strong>Dirección:</strong> Av. Principal 123, Cholchol</p>
+            </div>
+        </section>
+
+        <!-- Sección de noticias (cards) -->
+        <section class="mb-5">
+            <h2>Últimas Noticias</h2>
+            <div class="row row-cols-1 row-cols-md-3 g-4 mt-3">
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="https://via.placeholder.com/400x200/eeeeee/333333?text=Noticia+1" 
+                             class="card-img-top" alt="Feria de Emprendedores">
+                        <div class="card-body">
+                            <h5 class="card-title">Feria de Emprendedores</h5>
+                            <p class="card-text">Este sábado en la plaza principal, más de 50 emprendedores locales.</p>
+                            <button class="btn btn-outline-primary btn-detalle" data-titulo="Feria de Emprendedores">Leer más</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="https://via.placeholder.com/400x200/eeeeee/333333?text=Noticia+2" 
+                             class="card-img-top" alt="Vacunación COVID-19">
+                        <div class="card-body">
+                            <h5 class="card-title">Vacunación COVID-19</h5>
+                            <p class="card-text">Nuevos puntos de vacunación disponibles en el consultorio comunal.</p>
+                            <button class="btn btn-outline-primary btn-detalle" data-titulo="Vacunación COVID-19">Leer más</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="https://via.placeholder.com/400x200/eeeeee/333333?text=Noticia+3" 
+                             class="card-img-top" alt="Talleres Culturales">
+                        <div class="card-body">
+                            <h5 class="card-title">Talleres Culturales</h5>
+                            <p class="card-text">Inscripciones abiertas para talleres de mapudungún y artesanía.</p>
+                            <button class="btn btn-outline-primary btn-detalle" data-titulo="Talleres Culturales">Leer más</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de contacto con formulario completo -->
+        <section id="contacto" class="mb-5">
+            <h2>Contacto</h2>
+            <p>Envíanos tu consulta o solicitud de información. Todos los campos son obligatorios.</p>
+            <form id="formContacto" novalidate>
+                <!-- Nombre -->
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" required aria-describedby="nombreError">
+                    <div id="nombreError" class="invalid-feedback">El nombre es obligatorio.</div>
+                </div>
+
+                <!-- Correo electrónico -->
+                <div class="mb-3">
+                    <label for="email" class="form-label">Correo electrónico <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="email" name="email" required aria-describedby="emailError">
+                    <div id="emailError" class="invalid-feedback">Ingrese un correo válido (ej: usuario@dominio.cl).</div>
+                </div>
+
+                <!-- Teléfono -->
+                <div class="mb-3">
+                    <label for="telefono" class="form-label">Teléfono <span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="+56912345678" 
+                           required aria-describedby="telefonoError">
+                    <div id="telefonoError" class="invalid-feedback">Formato requerido: +569 seguido de 8 dígitos (ej: +56912345678).</div>
+                </div>
+
+                <!-- País -->
+                <div class="mb-3">
+                    <label for="pais" class="form-label">País <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="pais" name="pais" placeholder="Chile" required aria-describedby="paisError">
+                    <div id="paisError" class="invalid-feedback">Indique el país desde donde envía el mensaje.</div>
+                </div>
+
+                <!-- Asunto -->
+                <div class="mb-3">
+                    <label for="asunto" class="form-label">Asunto <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="asunto" name="asunto" required aria-describedby="asuntoError">
+                    <div id="asuntoError" class="invalid-feedback">Escriba el motivo de su mensaje.</div>
+                </div>
+
+                <!-- Mensaje -->
+                <div class="mb-3">
+                    <label for="mensaje" class="form-label">Mensaje <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="mensaje" rows="4" required aria-describedby="mensajeError"></textarea>
+                    <div id="mensajeError" class="invalid-feedback">El mensaje no puede estar vacío.</div>
+                </div>
+
+                <button type="submit" class="btn btn-success">Enviar</button>
+                <div id="formAlert" class="mt-3" role="alert"></div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <p class="mb-1">Municipalidad de Cholchol &copy; 2025</p>
+            <p class="mb-1">Contacto: <a href="tel:+56987654321" class="text-white">+56 9 8765 4321</a></p>
+            <p>Síguenos en redes sociales: [iconos]</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS y Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Script personalizado -->
+    <script src="js/script.js"></script>
+</body>
+</html>
