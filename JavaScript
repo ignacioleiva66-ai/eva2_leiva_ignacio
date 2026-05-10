@@ -1,0 +1,162 @@
+// ===========================================
+//   JavaScript- Municipalidad de Cholchol
+// ===========================================
+
+document.addEventListener('DOMContentLoaded', function() {
+
+    // ----- CE1: Eventos de interacción -----
+
+    // 1. Botón "Más información" (click) -> mostrar/ocultar contenido extra
+    const btnMasInfo = document.getElementById('btnMasInfo');
+    const infoExtra = document.getElementById('infoExtra');
+    if (btnMasInfo && infoExtra) {
+        btnMasInfo.addEventListener('click', function() {
+            if (infoExtra.style.display === 'none' || infoExtra.style.display === '') {
+                infoExtra.style.display = 'block';
+                btnMasInfo.textContent = 'Ocultar información';
+            } else {
+                infoExtra.style.display = 'none';
+                btnMasInfo.textContent = 'Más información';
+            }
+        });
+    }
+
+    // 2. Hover en tarjetas (mouseenter / mouseleave) -> resaltar borde
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.borderColor = '#0056a7';
+        });
+        card.addEventListener('mouseleave', function() {
+            this.style.borderColor = 'rgba(0,0,0,.125)';
+        });
+    });
+
+    // 3. Botones "Leer más" (click) -> mostrar mensaje dinámico con data-titulo
+    const botonesDetalle = document.querySelectorAll('.btn-detalle');
+    const noticiaDetalleDiv = document.createElement('div');
+    noticiaDetalleDiv.id = 'noticia-detalle';
+    noticiaDetalleDiv.className = 'alert alert-info mt-3';
+    noticiaDetalleDiv.setAttribute('role', 'status');
+    noticiaDetalleDiv.style.display = 'none';
+    // Insertar después de la fila de cards
+    const noticiasSection = document.querySelector('section:nth-of-type(2)');
+    noticiasSection.appendChild(noticiaDetalleDiv);
+
+    botonesDetalle.forEach(boton => {
+        boton.addEventListener('click', function() {
+            const titulo = this.getAttribute('data-titulo');
+            noticiaDetalleDiv.textContent = `Has seleccionado: "${titulo}". Pronto más detalles.`;
+            noticiaDetalleDiv.style.display = 'block';
+            setTimeout(() => {
+                noticiaDetalleDiv.style.display = 'none';
+            }, 5000);
+        });
+    });
+
+    // 4. Botón dinámico para agregar/eliminar contenido (CE3)
+    const botonAgregarNota = document.createElement('button');
+    botonAgregarNota.textContent = 'Agregar nota informativa';
+    botonAgregarNota.className = 'btn btn-outline-secondary mt-3';
+    noticiasSection.appendChild(botonAgregarNota);
+
+    botonAgregarNota.addEventListener('click', function() {
+        const nuevaNota = document.createElement('div');
+        nuevaNota.className = 'alert alert-warning mt-2';
+        nuevaNota.setAttribute('role', 'alert');
+        nuevaNota.textContent = 'Horarios de atención: lunes a viernes de 9:00 a 14:00 hrs.';
+        noticiasSection.appendChild(nuevaNota);
+        setTimeout(() => {
+            nuevaNota.remove();
+        }, 4000);
+    });
+
+    // ----- CE2: Formulario de contacto con validaciones -----
+    const form = document.getElementById('formContacto');
+    const nombreInput = document.getElementById('nombre');
+    const emailInput = document.getElementById('email');
+    const telefonoInput = document.getElementById('telefono');
+    const paisInput = document.getElementById('pais');
+    const asuntoInput = document.getElementById('asunto');
+    const mensajeInput = document.getElementById('mensaje');
+    const alertaForm = document.getElementById('formAlert');
+
+    // Validación de formato de email
+    function validarEmail(email) {
+        const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return regex.test(email);
+    }
+
+    // Validación de teléfono chileno: +569XXXXXXXX
+    function validarTelefono(telefono) {
+        const regex = /^\+569\d{8}$/;
+        return regex.test(telefono);
+    }
+
+    // Función genérica para marcar campo válido/inválido
+    function validarCampo(campo, condicion, mensajeError) {
+        if (!condicion) {
+            campo.classList.add('is-invalid');
+            campo.classList.remove('is-valid');
+            const feedback = campo.nextElementSibling;
+            if (feedback && feedback.classList.contains('invalid-feedback')) {
+                feedback.textContent = mensajeError;
+            }
+        } else {
+            campo.classList.remove('is-invalid');
+            campo.classList.add('is-valid');
+        }
+    }
+
+    // Validación en tiempo real (evento input)
+    nombreInput.addEventListener('input', () => {
+        validarCampo(nombreInput, nombreInput.value.trim() !== '', 'El nombre es obligatorio.');
+    });
+    emailInput.addEventListener('input', () => {
+        validarCampo(emailInput, validarEmail(emailInput.value.trim()), 'Ingrese un correo válido.');
+    });
+    telefonoInput.addEventListener('input', () => {
+        validarCampo(telefonoInput, validarTelefono(telefonoInput.value.trim()), 'Formato: +569XXXXXXXX (8 dígitos).');
+    });
+    paisInput.addEventListener('input', () => {
+        validarCampo(paisInput, paisInput.value.trim() !== '', 'Indique su país.');
+    });
+    asuntoInput.addEventListener('input', () => {
+        validarCampo(asuntoInput, asuntoInput.value.trim() !== '', 'El asunto es obligatorio.');
+    });
+    mensajeInput.addEventListener('input', () => {
+        validarCampo(mensajeInput, mensajeInput.value.trim() !== '', 'El mensaje no puede estar vacío.');
+    });
+
+    // Evento submit
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const nombreValido = nombreInput.value.trim() !== '';
+        const emailValido = validarEmail(emailInput.value.trim());
+        const telefonoValido = validarTelefono(telefonoInput.value.trim());
+        const paisValido = paisInput.value.trim() !== '';
+        const asuntoValido = asuntoInput.value.trim() !== '';
+        const mensajeValido = mensajeInput.value.trim() !== '';
+
+        // Forzar visualización de errores
+        validarCampo(nombreInput, nombreValido, 'El nombre es obligatorio.');
+        validarCampo(emailInput, emailValido, 'Ingrese un correo válido.');
+        validarCampo(telefonoInput, telefonoValido, 'Formato: +569XXXXXXXX.');
+        validarCampo(paisInput, paisValido, 'Indique su país.');
+        validarCampo(asuntoInput, asuntoValido, 'El asunto es obligatorio.');
+        validarCampo(mensajeInput, mensajeValido, 'El mensaje no puede estar vacío.');
+
+        if (nombreValido && emailValido && telefonoValido && paisValido && asuntoValido && mensajeValido) {
+            alertaForm.innerHTML = '<div class="alert alert-success" role="alert">¡Mensaje enviado correctamente! Nos pondremos en contacto pronto.</div>';
+            form.reset();
+            // Limpiar clases de validación después del reset
+            [nombreInput, emailInput, telefonoInput, paisInput, asuntoInput, mensajeInput].forEach(campo => {
+                campo.classList.remove('is-valid', 'is-invalid');
+            });
+        } else {
+            alertaForm.innerHTML = '<div class="alert alert-danger" role="alert">Por favor corrige los errores antes de enviar.</div>';
+        }
+    });
+
+});
