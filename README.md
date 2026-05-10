@@ -90,4 +90,4 @@ municipalidad-cholchol/
 
 1. Clona el repositorio:
    ```bash
-   git clone https://github.com/tu-usuario/municipalidad-cholchol.git
+  https://github.com/ignacioleiva66-ai/eva2_leiva_ignacio
